@@ -235,3 +235,5 @@ action.yml         composite GitHub Action
 ## License
 
 MIT © 2026 Vishnu Kosuri. The `sample-vulnerable/` directory is intentionally insecure :  **do not deploy it.**
+
+TigerGate CI/CD security scan test.
