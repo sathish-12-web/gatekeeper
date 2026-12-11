@@ -15,8 +15,6 @@ permissions:
 jobs:
   security-scan:
     runs-on: ubuntu-latest
-    container:
-      image: tigergate/tigergate-cli:latest
 
     steps:
       - name: Checkout repository
@@ -29,10 +27,17 @@ jobs:
           TIGERGATE_API_KEY: ${{ secrets.TIGERGATE_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          scan --region us1 --type all --scan-scope auto \
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/src" \
+            -w /src \
+            -e TIGERGATE_API_KEY \
+            -e GITHUB_TOKEN \
+            tigergate/tigergate-cli:latest \
+            scan --region us1 --type all --scan-scope auto \
             --fail-on critical,high --max-critical 0 --max-high 10 \
             --quality-gate \
             --exclude "node_modules,dist,vendor" \
             --sca-ignore-unfixed \
+            --coverage-report coverage/lcov.info \
             --compliance \
             --upload
