@@ -1,5 +1,5 @@
 # Intentionally pinned to versions with known CVEs for the SCA demo.
-flask==0.12.2
+flask==2.2.5
 requests==2.19.1
 PyYAML==5.4.0
 Jinja2==2.10
