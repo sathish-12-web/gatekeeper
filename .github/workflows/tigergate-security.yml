@@ -1,0 +1,38 @@
+
+name: TigerGate Security Scan
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+  pull-requests: write
+  statuses: write
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+    container:
+      image: tigergate/tigergate-cli:latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run TigerGate Security Scan
+        env:
+          TIGERGATE_API_KEY: ${{ secrets.TIGERGATE_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          scan --region us1 --type all --scan-scope auto \
+            --fail-on critical,high --max-critical 0 --max-high 10 \
+            --quality-gate \
+            --exclude "node_modules,dist,vendor" \
+            --sca-ignore-unfixed \
+            --compliance \
+            --upload
