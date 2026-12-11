@@ -1,6 +1,6 @@
 # Intentionally pinned to versions with known CVEs for the SCA demo.
 flask==2.2.5
-requests==2.20.0
+requests==2.33.0
 PyYAML==5.4.0
 Jinja2==2.10
 urllib3==2.8.0
